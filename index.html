@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151515">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hellbox">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="Tu diario personal de entrenamientos Hellbox.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>HELLBOX TRACKER</title>
+<style>
+:root{--bg:#111;--panel:#1c1c1c;--panel2:#252525;--line:#333;--orange:#f47721;--white:#f5f5f5;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 16px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #292929}
+.logo{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#222;border:2px solid var(--orange)}
+.brand{font-weight:900;font-size:22px;letter-spacing:1.2px}.sub{font-size:11px;color:var(--orange);letter-spacing:2px;font-weight:800;margin-top:2px}
+main{max-width:720px;margin:auto;padding:18px 15px 95px}.eyebrow{font-size:11px;color:var(--orange);font-weight:800;letter-spacing:1.8px}
+h1{font-size:27px;margin:6px 0 16px}h2{font-size:18px;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}
+.statnum{font-size:28px;font-weight:850;color:var(--orange)}.statlabel{font-size:12px;color:var(--muted);margin-top:3px}
+button{border:0;border-radius:12px;padding:13px 15px;font-weight:800;font-size:14px;cursor:pointer}
+.primary{background:var(--orange);color:#171717;width:100%}.secondary{background:#303030;color:#fff}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:17px 0}
+.tab{background:#222;color:#bbb;border:1px solid #333}.tab.active{background:var(--orange);color:#171717;border-color:var(--orange)}
+label{display:block;font-size:12px;color:#ccc;font-weight:700;margin:13px 0 6px}
+input,select,textarea{width:100%;background:#111;color:#fff;border:1px solid #3b3b3b;border-radius:10px;padding:12px;font:inherit;font-size:14px}
+textarea{min-height:72px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{display:flex;flex-wrap:wrap;gap:7px}.choice label{margin:0;display:flex;align-items:center;gap:6px;background:#111;border:1px solid #393939;border-radius:10px;padding:9px 11px;font-weight:600}.choice input{width:auto;accent-color:var(--orange)}
+.section{margin-top:16px;padding-top:15px;border-top:1px solid #333}.muted{color:var(--muted);font-size:12px}
+.entry{background:#202020;border:1px solid #383838;border-radius:13px;padding:13px;margin:9px 0}.entrytop{display:flex;justify-content:space-between;gap:8px}.date{font-weight:800}.pill{color:var(--orange);font-size:11px;font-weight:800}.entry p{margin:7px 0 0;color:#bbb;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:120px}
+.hidden{display:none!important}.empty{text-align:center;padding:25px;color:#999;font-size:13px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#151515ee;border-top:1px solid #333;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(10px)}
+footer span{font-size:10px;color:#777;letter-spacing:1.4px;font-weight:800}
+@media(min-width:600px){main{padding-top:25px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><img class="logo" src="hellbox-logo.png" alt="Logo de Hellbox" onerror="this.style.display='none'"><div><div class="brand">HELLBOX TRACKER</div><div class="sub">TRAINING LOG</div></div></header>
+<main>
+<section id="home"><div class="eyebrow">TU ACTIVIDAD</div><h1>Tu progreso empieza acá.</h1><div class="stats"><div class="card"><div class="statnum" id="total">0</div><div class="statlabel">Entrenamientos</div></div><div class="card"><div class="statnum" id="hours">0 h</div><div class="statlabel">Tiempo acumulado</div></div><div class="card"><div class="statnum" id="week">0</div><div class="statlabel">Esta semana</div></div><div class="card"><div class="statnum" id="month">0</div><div class="statlabel">Este mes</div></div></div><button class="primary" onclick="show('form')">＋ REGISTRAR VISITA</button><div class="section"><h2>Últimos entrenamientos</h2><div id="recent"></div></div></section>
+<section id="form" class="hidden"><div class="eyebrow">NUEVA VISITA</div><h1>Registrar entrenamiento</h1><div class="panel"><div class="row"><div><label>Fecha</label><input id="date" type="date"></div><div><label>Hora de entrada</label><input id="start" type="time"></div></div><label>Hora de salida</label><input id="end" type="time"><div class="section"><h2>Planta baja</h2><div class="choice" id="down"><label><input type="radio" name="down" value="Nada" checked>Nada</label><label><input type="radio" name="down" value="Inicial">Inicial</label><label><input type="radio" name="down" value="Musculación">Musculación</label><label><input type="radio" name="down" value="Funcional">Funcional</label><label><input type="radio" name="down" value="CrossFit">CrossFit</label></div></div><div class="section"><h2>Planta alta</h2><div class="choice" id="up"><label><input type="radio" name="up" value="Nada" checked>Nada</label><label><input type="radio" name="up" value="Yoga">Yoga</label><label><input type="radio" name="up" value="Stretching">Stretching</label><label><input type="radio" name="up" value="Mix">Mix</label></div></div><div class="section"><h2>¿Cómo estuvo?</h2><label>Dificultad</label><select id="difficulty"><option>Fácil</option><option selected>Normal</option><option>Difícil</option><option>Muy difícil</option></select><label>Cansancio</label><select id="tired"><option>Poco</option><option selected>Moderado</option><option>Mucho</option></select><label>Cómo te sentiste</label><select id="feeling"><option>Malo</option><option>Normal</option><option selected>Bueno</option><option>Excelente</option></select><label>Observaciones (opcional)</label><textarea id="notes" placeholder="Algo que quieras recordar de hoy..."></textarea></div><div class="actions"><button class="secondary" onclick="show('home')">Cancelar</button><button class="primary" onclick="save()">GUARDAR VISITA</button></div></div></section>
+<section id="history" class="hidden"><div class="eyebrow">TU RECORRIDO</div><h1>Historial</h1><div id="all"></div></section>
+<section id="stats" class="hidden"><div class="eyebrow">RESUMEN</div><h1>Estadísticas</h1><div class="panel" id="statistics"></div><div class="panel" style="margin-top:12px"><h2>Copia de seguridad</h2><p class="muted">Exportá tus visitas para conservarlas o transferirlas a otro celular. Para recuperar una copia, importá el archivo JSON.</p><div class="actions"><button class="secondary" onclick="backup()">Exportar copia</button><button class="secondary" onclick="document.getElementById('restore').click()">Importar copia</button><input id="restore" type="file" accept="application/json" class="hidden" onchange="restore(event)"></div></div></section>
+<div class="tabs"><button class="tab active" data-page="home" onclick="show('home')">Inicio</button><button class="tab" data-page="history" onclick="show('history')">Historial</button><button class="tab" data-page="stats" onclick="show('stats')">Estadísticas</button></div>
+</main><footer><span>HELLBOX TRAINING LOG · TU REGISTRO PERSONAL</span></footer>
+<script>
+const KEY='hellbox_tracker_entries_v1';let entries=JSON.parse(localStorage.getItem(KEY)||'[]');const $=id=>document.getElementById(id);
+function fmtDate(s){if(!s)return '';return new Date(s+'T12:00:00').toLocaleDateString('es-AR',{day:'2-digit',month:'short',year:'numeric'})}
+function duration(a,b){if(!a||!b)return null;let [h,m]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let n=h2*60+m2-(h*60+m);if(n<0)n+=1440;return n}
+function durText(n){return n==null?'Sin calcular':`${Math.floor(n/60)} h ${n%60} min`}
+function selected(name){return document.querySelector(`input[name="${name}"]:checked`).value}
+function show(page){['home','form','history','stats'].forEach(x=>$(x).classList.toggle('hidden',x!==page));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));if(page!=='form')render()}
+function save(){let d=$('date').value,s=$('start').value,e=$('end').value;if(!d||!s){alert('Completá la fecha y la hora de entrada.');return}let item={id:Date.now(),date:d,start:s,end:e,minutes:duration(s,e),down:selected('down'),up:selected('up'),difficulty:$('difficulty').value,tired:$('tired').value,feeling:$('feeling').value,notes:$('notes').value.trim()};entries.unshift(item);persist();$('notes').value='';show('history')}
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function card(x){return `<div class="entry"><div class="entrytop"><span class="date">${fmtDate(x.date)}</span><span class="pill">${durText(x.minutes)}</span></div><p>Entrada: ${x.start} · Salida: ${x.end||'—'}</p><p>Abajo: ${x.down} · Arriba: ${x.up}</p><p>Dificultad: ${x.difficulty} · Cansancio: ${x.tired} · Día: ${x.feeling}</p>${x.notes?`<p>${escapeHtml(x.notes)}</p>`:''}<div class="actions"><button class="secondary" onclick="removeEntry(${x.id})">Eliminar registro</button></div></div>`}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeEntry(id){if(confirm('¿Eliminar este entrenamiento?')){entries=entries.filter(x=>x.id!==id);persist();render()}}
+function render(){let now=new Date(),m=now.toISOString().slice(0,7),weekStart=new Date(now);weekStart.setDate(now.getDate()-((now.getDay()+6)%7));weekStart.setHours(0,0,0,0);let mins=entries.reduce((a,x)=>a+(x.minutes||0),0);$('total').textContent=entries.length;$('hours').textContent=(mins/60).toFixed(1)+' h';$('week').textContent=entries.filter(x=>new Date(x.date+'T12:00:00')>=weekStart).length;$('month').textContent=entries.filter(x=>x.date.startsWith(m)).length;$('recent').innerHTML=entries.length?entries.slice(0,3).map(card).join(''):'<div class="empty">Todavía no registraste visitas. ¡Tu primer entrenamiento puede empezar acá!</div>';$('all').innerHTML=entries.length?entries.map(card).join(''):'<div class="empty">Tu historial aparecerá acá cuando guardes tu primera visita.</div>';let counts={};entries.forEach(x=>[x.down,x.up].forEach(v=>{if(v!=='Nada')counts[v]=(counts[v]||0)+1}));let top=Object.entries(counts).sort((a,b)=>b[1]-a[1]);$('statistics').innerHTML=`<h2>Tu resumen</h2><p>Visitas registradas: <b>${entries.length}</b></p><p>Tiempo total: <b>${durText(mins)}</b></p><p>Actividad más frecuente: <b>${top[0]?.[0]||'Todavía sin datos'}</b></p><p>Promedio de dificultad: <b>${entries.length?(entries.reduce((a,x)=>a+({'Fácil':1,'Normal':2,'Difícil':3,'Muy difícil':4}[x.difficulty]),0)/entries.length).toFixed(1)+'/4':'—'}</b></p>`}
+function backup(){let blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hellbox-tracker-copia.json';a.click();URL.revokeObjectURL(url)}
+function restore(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();entries=data;persist();render();alert('Copia importada correctamente.')}catch(e){alert('El archivo no parece una copia válida.')}};r.readAsText(f)}
+$('date').value=new Date().toLocaleDateString('en-CA');$('start').value=new Date().toTimeString().slice(0,5);render();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

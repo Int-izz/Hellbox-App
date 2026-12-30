@@ -1,0 +1,14 @@
+HELLBOX TRACKER — paquete PWA
+
+Incluye manifest, iconos 192x192 y 512x512, logo y service worker con caché offline.
+
+IMPORTANTE:
+Para que Chrome ofrezca «Instalar aplicación», estos archivos deben publicarse en un sitio HTTPS
+(o ejecutarse en localhost para pruebas). Abrir index.html directamente desde el almacenamiento
+del teléfono no activa la instalación PWA.
+
+Después de publicar:
+1. Abrí la URL HTTPS en Chrome en el Samsung.
+2. Esperá a que termine de cargar.
+3. Abrí el menú ⋮ de Chrome.
+4. Elegí «Instalar aplicación» (o «Añadir a pantalla principal», según la versión).
